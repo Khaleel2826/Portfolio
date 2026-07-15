@@ -1,0 +1,935 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Abdul Khaleelulla Sharief — Cybersecurity &amp; Web Development</title>
+<meta name="description" content="Portfolio of Abdul Khaleelulla Sharief — cybersecurity analyst-in-training and web developer specializing in vulnerability assessment, digital forensics, and security tooling.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22 fill=%22%2345D9C7%22>&gt;_</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   TOKENS
+   ============================================================ */
+:root{
+  --bg:            #0A0E12;
+  --bg-panel:      #10161C;
+  --bg-panel-alt:  #141B22;
+  --bg-raised:     #182029;
+  --border:        #1F2933;
+  --border-soft:   #17202A;
+  --text-primary:  #DCE6EC;
+  --text-muted:    #8494A0;
+  --text-dim:      #56636D;
+  --accent:        #8B5CF6;
+  --accent-dim:    #6D28D9;
+  --accent-amber:  #E8A33D;
+  --accent-red:    #FF5C5C;
+
+  --font-mono: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+  --font-sans: 'IBM Plex Sans', -apple-system, 'Segoe UI', sans-serif;
+
+  --max-w: 1120px;
+  --radius: 3px;
+}
+
+*,*::before,*::after{ box-sizing: border-box; }
+html{ scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce){
+  html{ scroll-behavior: auto; }
+  *,*::before,*::after{ animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; }
+}
+
+body{
+  margin:0;
+  background: var(--bg);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,h2,h3,h4{ font-family: var(--font-mono); margin: 0; color: var(--text-primary); }
+p{ margin: 0; }
+a{ color: inherit; text-decoration: none; }
+ul{ margin:0; padding:0; list-style:none; }
+button{ font-family: inherit; cursor:pointer; }
+
+::selection{ background: var(--accent); color: #05100E; }
+
+:focus-visible{
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.skip-link{
+  position:absolute; left:-999px; top:0; background:var(--accent); color:#05100E;
+  padding:.6rem 1rem; z-index:999; font-family:var(--font-mono);
+}
+.skip-link:focus{ left: 1rem; top: 1rem; }
+
+/* faint scanline / grid texture over the whole page */
+.grid-overlay{
+  position: fixed; inset:0; pointer-events:none; z-index: 1;
+  background-image:
+    linear-gradient(rgba(69,217,199,0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(69,217,199,0.035) 1px, transparent 1px);
+  background-size: 42px 42px;
+  mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, black 40%, transparent 90%);
+}
+
+.blink{ animation: blink 1.1s steps(1) infinite; color: var(--accent); }
+@keyframes blink{ 50%{ opacity: 0; } }
+
+/* ============================================================
+   LAYOUT HELPERS
+   ============================================================ */
+section{ position:relative; z-index:2; padding: 6rem 1.5rem; }
+.section-head{ max-width: var(--max-w); margin: 0 auto 2.75rem; }
+.section-head h2{ font-size: clamp(1.6rem, 3vw, 2.1rem); margin-top:.5rem; }
+.section-sub{ color: var(--text-muted); margin-top:.6rem; max-width: 56ch; font-size:.95rem; }
+.tag-idx{
+  font-family: var(--font-mono); font-size:.78rem; letter-spacing:.12em;
+  color: var(--accent); text-transform: uppercase;
+}
+
+.btn{
+  display:inline-flex; align-items:center; gap:.5rem;
+  font-family: var(--font-mono); font-size:.85rem; font-weight:600;
+  padding: .75rem 1.3rem; border-radius: var(--radius); border:1px solid transparent;
+  transition: transform .15s ease, background .15s ease, border-color .15s ease;
+  background:none; color:var(--text-primary);
+}
+.btn-accent{ background: var(--accent); color:#05100E; border-color: var(--accent); }
+.btn-accent:hover{ transform: translateY(-1px); background:#A78BFA; }
+.btn-ghost{ border-color: var(--border); color: var(--text-primary); }
+.btn-ghost:hover{ border-color: var(--accent); color: var(--accent); }
+.btn-sm{ padding:.45rem .8rem; font-size:.78rem; }
+
+/* ============================================================
+   NAV
+   ============================================================ */
+.nav{
+  position: sticky; top:0; z-index: 50;
+  background: rgba(10,14,18,0.85); backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--border-soft);
+}
+.nav-inner{
+  max-width: var(--max-w); margin:0 auto; padding: 1rem 1.5rem;
+  display:flex; align-items:center; justify-content:space-between;
+}
+.logo{ font-family: var(--font-mono); font-weight:600; letter-spacing: -.02em; color: var(--text-primary); }
+.nav-links{ display:flex; align-items:center; gap: 1.9rem; }
+.nav-links a{
+  font-family: var(--font-mono); font-size:.85rem; color: var(--text-muted);
+  display:flex; align-items:center; gap:.4rem; transition: color .15s ease;
+}
+.nav-links a:hover{ color: var(--accent); }
+.nav-links .idx{ color: var(--text-dim); font-size:.72rem; }
+.nav-resume{ font-size:.78rem; padding:.55rem 1rem; }
+.nav-toggle{ display:none; flex-direction:column; gap:5px; background:none; border:none; padding:.5rem; }
+.nav-toggle span{ width:22px; height:2px; background:var(--text-primary); display:block; }
+
+/* ============================================================
+   HERO
+   ============================================================ */
+.hero{ padding-top: 4.5rem; padding-bottom: 3rem; overflow:hidden; }
+.hero-inner{
+  max-width: var(--max-w); margin:0 auto;
+  display:grid; grid-template-columns: 1.05fr .95fr; gap: 3.5rem; align-items:center;
+}
+.eyebrow{
+  font-family: var(--font-mono); color: var(--accent); font-size:.85rem;
+  margin-bottom: 1rem;
+}
+.hero-text h1{
+  font-size: clamp(2.4rem, 5.2vw, 3.6rem); line-height: 1.06; letter-spacing:-.01em;
+  font-weight:700;
+}
+.hero-sub{ margin-top: 1.4rem; color: var(--text-muted); font-size: 1.05rem; max-width: 46ch; }
+.hero-actions{ display:flex; gap: 1rem; margin-top: 2rem; flex-wrap: wrap; }
+.hero-tags{ display:flex; flex-wrap:wrap; gap:.6rem; margin-top: 2.2rem; }
+.hero-tags span{
+  font-family: var(--font-mono); font-size:.72rem; color: var(--text-dim);
+  border:1px solid var(--border); padding: .3rem .6rem; border-radius: var(--radius);
+}
+
+/* terminal card */
+.terminal{
+  background: var(--bg-panel); border:1px solid var(--border); border-radius: 8px;
+  overflow:hidden; box-shadow: 0 30px 60px -20px rgba(0,0,0,0.6);
+}
+.terminal-titlebar{
+  display:flex; align-items:center; gap:.4rem; padding: .7rem 1rem;
+  background: var(--bg-panel-alt); border-bottom:1px solid var(--border);
+}
+.dot{ width:10px; height:10px; border-radius:50%; display:inline-block; }
+.dot-r{ background:#FF5F57; } .dot-y{ background:#FEBC2E; } .dot-g{ background:#28C840; }
+.terminal-title{
+  margin-left:.6rem; font-family: var(--font-mono); font-size:.75rem; color: var(--text-dim);
+}
+.terminal-body{
+  height: 300px; overflow-y:auto; padding: 1rem 1.1rem; font-family: var(--font-mono);
+  font-size:.82rem; line-height:1.65;
+}
+.term-line{ color: var(--text-primary); white-space: pre-wrap; word-break: break-word; margin-bottom:.35rem; }
+.term-line .prompt{ color: var(--accent); margin-right:.5rem; }
+.term-line.term-output{ color: var(--text-muted); }
+.term-line.term-error{ color: var(--accent-red); }
+.term-line.term-heading{ color: var(--accent-amber); }
+.terminal-input-row{
+  display:flex; align-items:center; gap:.5rem; padding: .7rem 1.1rem;
+  border-top:1px solid var(--border); font-family: var(--font-mono); font-size:.85rem;
+}
+.terminal-input-row .prompt{ color: var(--accent); white-space:nowrap; }
+.terminal-input-row input{
+  flex:1; background:none; border:none; color: var(--text-primary);
+  font-family: var(--font-mono); font-size:.85rem;
+}
+.terminal-input-row input:focus{ outline:none; }
+.terminal-hint{
+  padding: .6rem 1.1rem 1rem; font-family: var(--font-mono); font-size:.72rem; color: var(--text-dim);
+  display:flex; flex-wrap:wrap; gap:.4rem; align-items:center;
+}
+.terminal-hint button{
+  background: var(--bg-panel-alt); border:1px solid var(--border); color: var(--accent);
+  padding:.15rem .5rem; border-radius: 3px; font-family: var(--font-mono); font-size:.72rem;
+}
+.terminal-hint button:hover{ border-color: var(--accent); }
+
+.scroll-cue{ display:flex; justify-content:center; margin-top: 3rem; }
+.scroll-cue span{
+  width:1px; height: 42px; background: linear-gradient(var(--accent), transparent);
+  display:block; animation: scrollcue 1.8s ease-in-out infinite;
+}
+@keyframes scrollcue{ 0%,100%{ opacity:.2; } 50%{ opacity:1; } }
+
+/* ============================================================
+   ABOUT
+   ============================================================ */
+.about{ background: var(--bg-panel); border-top:1px solid var(--border-soft); border-bottom:1px solid var(--border-soft); }
+.about-grid{
+  max-width: var(--max-w); margin:0 auto; display:grid;
+  grid-template-columns: .95fr 1.15fr; gap: 3rem; align-items:start;
+}
+.neofetch{
+  background: var(--bg); border:1px solid var(--border); border-radius: 8px; padding: 1.6rem 1.7rem;
+  font-family: var(--font-mono);
+}
+.neofetch-header{ color: var(--accent); font-weight:600; font-size:.95rem; }
+.neofetch-rule{ height:1px; background: var(--border); margin: .8rem 0 1rem; }
+.neofetch-list li{
+  display:grid; grid-template-columns: 84px 1fr; gap:.6rem; font-size:.82rem;
+  color: var(--text-muted); margin-bottom:.55rem;
+}
+.neofetch-list li span{ color: var(--accent-amber); }
+.neofetch-swatches{ display:flex; gap:.4rem; margin-top: 1.2rem; }
+.neofetch-swatches span{ width:20px; height:20px; border-radius:3px; }
+.neofetch-swatches span:nth-child(1){ background:#8B5CF6; }
+.neofetch-swatches span:nth-child(2){ background:#6D28D9; }
+.neofetch-swatches span:nth-child(3){ background:#E8A33D; }
+.neofetch-swatches span:nth-child(4){ background:#FF5C5C; }
+.neofetch-swatches span:nth-child(5){ background:#8494A0; }
+.neofetch-swatches span:nth-child(6){ background:#DCE6EC; }
+.neofetch-swatches span:nth-child(7){ background:#182029; border:1px solid var(--border); }
+.neofetch-swatches span:nth-child(8){ background:#10161C; border:1px solid var(--border); }
+
+.about-copy p{ color: var(--text-muted); margin-bottom: 1.1rem; font-size:.98rem; }
+.about-copy p:last-child{ margin-bottom:0; }
+
+/* ============================================================
+   SKILLS — scan report table
+   ============================================================ */
+.scan-report{
+  max-width: var(--max-w); margin: 0 auto; border:1px solid var(--border); border-radius: 8px;
+  overflow: hidden; font-family: var(--font-mono);
+}
+.scan-row{
+  display:grid; grid-template-columns: 160px 1fr 90px; gap: 1rem; align-items:center;
+  padding: 1rem 1.3rem; border-bottom:1px solid var(--border-soft);
+}
+.scan-row:last-child{ border-bottom:none; }
+.scan-head{ background: var(--bg-panel); color: var(--text-dim); font-size:.72rem; letter-spacing:.08em; }
+.scan-cat{ color: var(--accent); font-size:.85rem; }
+.scan-cap{ display:flex; flex-wrap:wrap; gap:.45rem; }
+.chip{
+  font-size:.76rem; color: var(--text-primary); background: var(--bg-panel-alt);
+  border:1px solid var(--border); padding:.28rem .6rem; border-radius: 3px;
+}
+.chip-alt{ color: var(--text-muted); }
+.scan-status{ font-size:.75rem; text-align:right; }
+.scan-status.open{ color: var(--accent); }
+.scan-status.open::before{ content:"● "; }
+
+/* ============================================================
+   EXPERIENCE — log entries
+   ============================================================ */
+.log-list{ max-width: var(--max-w); margin:0 auto; display:flex; flex-direction:column; gap: 2.4rem; }
+.log-entry{
+  display:grid; grid-template-columns: 190px 1fr; gap: 1.8rem;
+  padding-bottom: 2.4rem; border-bottom: 1px solid var(--border-soft);
+}
+.log-list .log-entry:last-child{ border-bottom:none; padding-bottom:0; }
+.log-time{ font-family: var(--font-mono); color: var(--accent-amber); font-size:.82rem; padding-top:.2rem; }
+.log-body h3{ font-size: 1.05rem; font-weight:600; }
+.log-body h3 span{ color: var(--text-muted); font-weight:400; }
+.log-loc{ font-family: var(--font-mono); color: var(--text-dim); font-size:.78rem; margin-top:.3rem; }
+.log-body ul{ margin-top: .9rem; display:flex; flex-direction:column; gap:.5rem; }
+.log-body li{
+  color: var(--text-muted); font-size:.94rem; padding-left: 1.1rem; position:relative;
+}
+.log-body li::before{ content:"›"; position:absolute; left:0; color: var(--accent); }
+
+/* ============================================================
+   PROJECTS — case files
+   ============================================================ */
+.case-grid{
+  max-width: var(--max-w); margin:0 auto; display:grid;
+  grid-template-columns: repeat(3, 1fr); gap: 1.4rem;
+}
+.case-card{
+  background: var(--bg-panel); border:1px solid var(--border); border-radius: 8px;
+  padding: 1.6rem; transition: border-color .15s ease, transform .15s ease;
+}
+.case-card:hover{ border-color: var(--accent-dim); transform: translateY(-2px); }
+.case-header{ display:flex; justify-content:space-between; align-items:center; margin-bottom: 1rem; }
+.case-id{ font-family: var(--font-mono); font-size:.75rem; color: var(--text-dim); }
+.case-status{
+  font-family: var(--font-mono); font-size:.68rem; color: var(--accent);
+  border:1px solid var(--accent-dim); padding:.2rem .5rem; border-radius: 3px; text-transform:uppercase;
+}
+.case-card h3{ font-size: 1.05rem; margin-bottom:.4rem; }
+.case-stack{ font-family: var(--font-mono); font-size:.75rem; color: var(--accent-amber); margin-bottom: 1rem; }
+.case-card ul{ display:flex; flex-direction:column; gap:.55rem; }
+.case-card li{ color: var(--text-muted); font-size:.88rem; padding-left: 1rem; position:relative; }
+.case-card li::before{ content:"›"; position:absolute; left:0; color: var(--accent); }
+
+/* ============================================================
+   CERTIFICATIONS
+   ============================================================ */
+.cert-grid{
+  max-width: var(--max-w); margin:0 auto; display:grid;
+  grid-template-columns: repeat(3, 1fr); gap: 1.2rem;
+}
+.cert-badge{
+  display:flex; gap: .9rem; align-items:flex-start;
+  background: var(--bg-panel); border:1px solid var(--border); border-radius: 8px; padding: 1.2rem 1.3rem;
+}
+.cert-mark{
+  color: var(--accent); font-family: var(--font-mono); font-size: 1rem; margin-top:.1rem;
+  border:1px solid var(--accent-dim); border-radius:50%; width:26px; height:26px;
+  display:flex; align-items:center; justify-content:center; flex-shrink:0;
+}
+.cert-badge h4{ font-size:.92rem; font-weight:600; }
+.cert-badge p{ font-family: var(--font-mono); font-size:.76rem; color: var(--text-dim); margin-top:.25rem; }
+
+/* ============================================================
+   CONTACT
+   ============================================================ */
+.contact{ background: var(--bg-panel); border-top:1px solid var(--border-soft); }
+.contact-inner{ max-width: var(--max-w); margin:0 auto; }
+.contact-grid{ display:grid; grid-template-columns: repeat(4, 1fr); gap: 1.1rem; }
+.contact-card{
+  background: var(--bg); border:1px solid var(--border); border-radius: 8px;
+  padding: 1.3rem 1.4rem; display:flex; flex-direction:column; gap:.5rem;
+  transition: border-color .15s ease, transform .15s ease; text-align:left; width:100%;
+}
+.contact-card:not(.contact-card-static):hover{ border-color: var(--accent); transform: translateY(-2px); }
+.contact-label{ font-family: var(--font-mono); font-size:.7rem; color: var(--text-dim); text-transform:uppercase; letter-spacing:.08em; }
+.contact-value{ font-family: var(--font-mono); font-size:.88rem; color: var(--text-primary); word-break: break-word; }
+.contact-card-button{ background: var(--bg); border-color: var(--accent-dim); }
+.contact-card-button .contact-value{ color: var(--accent); }
+
+/* ============================================================
+   FOOTER
+   ============================================================ */
+.site-footer{
+  text-align:center; padding: 2.4rem 1.5rem 3rem; font-family: var(--font-mono);
+  font-size:.78rem; color: var(--text-dim); position: relative; z-index:2;
+}
+.footer-sub{ margin-top:.3rem; color: var(--text-dim); opacity:.7; }
+
+/* ============================================================
+   RESUME MODAL
+   ============================================================ */
+.modal-backdrop{
+  position:fixed; inset:0; z-index: 100; background: rgba(5,8,10,0.75);
+  display:flex; align-items:center; justify-content:center; padding: 2rem;
+  opacity:0; pointer-events:none; transition: opacity .2s ease;
+}
+.modal-backdrop.open{ opacity:1; pointer-events:auto; }
+.modal{
+  width: min(820px, 100%); height: min(88vh, 900px); background: var(--bg-panel);
+  border:1px solid var(--border); border-radius: 8px; display:flex; flex-direction:column;
+  overflow:hidden; box-shadow: 0 40px 80px -20px rgba(0,0,0,0.7);
+}
+.modal-header{
+  display:flex; align-items:center; justify-content:space-between; padding: .9rem 1.2rem;
+  border-bottom: 1px solid var(--border); font-family: var(--font-mono); font-size:.85rem;
+  color: var(--text-muted);
+}
+.modal-actions{ display:flex; align-items:center; gap:.7rem; }
+.modal-close{
+  background:none; border:1px solid var(--border); color: var(--text-primary);
+  width: 30px; height:30px; border-radius: 4px;
+}
+.modal-close:hover{ border-color: var(--accent-red); color: var(--accent-red); }
+#resumeFrame{ flex:1; border:none; background:#fff; }
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media (max-width: 980px){
+  .hero-inner{ grid-template-columns: 1fr; }
+  .about-grid{ grid-template-columns: 1fr; }
+  .case-grid{ grid-template-columns: repeat(2, 1fr); }
+  .cert-grid{ grid-template-columns: repeat(2, 1fr); }
+  .contact-grid{ grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 720px){
+  .nav-toggle{ display:flex; }
+  .nav-links{
+    position:absolute; top: 100%; left:0; right:0; background: var(--bg-panel);
+    border-bottom:1px solid var(--border); flex-direction:column; align-items:flex-start;
+    padding: 1rem 1.5rem 1.5rem; gap: 1rem; display:none;
+  }
+  .nav-links.open{ display:flex; }
+  .nav-resume{ margin-top:.4rem; }
+  .scan-row{ grid-template-columns: 1fr; text-align:left; gap:.6rem; }
+  .scan-status{ text-align:left; }
+  .log-entry{ grid-template-columns: 1fr; gap: .6rem; }
+  .case-grid{ grid-template-columns: 1fr; }
+  .cert-grid{ grid-template-columns: 1fr; }
+  .contact-grid{ grid-template-columns: 1fr; }
+  section{ padding: 4rem 1.2rem; }
+}
+
+</style>
+</head>
+<body>
+
+<div class="grid-overlay" aria-hidden="true"></div>
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="nav" id="nav">
+  <div class="nav-inner">
+    <a href="#home" class="logo">root@khaleel<span class="blink">_</span></a>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="nav-links" id="navLinks">
+      <a href="#about"><span class="idx">01</span>about</a>
+      <a href="#skills"><span class="idx">02</span>skills</a>
+      <a href="#experience"><span class="idx">03</span>experience</a>
+      <a href="#projects"><span class="idx">04</span>projects</a>
+      <a href="#certifications"><span class="idx">05</span>certs</a>
+      <a href="#contact"><span class="idx">06</span>contact</a>
+      <button class="btn btn-accent nav-resume" id="openResumeNav">view_resume.pdf</button>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <div class="hero-inner">
+      <div class="hero-text">
+        <p class="eyebrow">// cybersecurity analyst-in-training &amp; web developer</p>
+        <h1>Abdul Khaleelulla<br>Sharief</h1>
+        <p class="hero-sub">I find what's broken before someone else exploits it — then I build the tools that
+          help investigators and dev teams see what's hidden: leaked credentials, vulnerable endpoints,
+          suspect movement patterns in a call log.</p>
+        <div class="hero-actions">
+          <button class="btn btn-accent" id="openResumeHero">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+            View résumé
+          </button>
+          <a class="btn btn-ghost" href="#contact">Get in touch</a>
+        </div>
+        <div class="hero-tags">
+          <span>Vulnerability Assessment</span>
+          <span>Digital Forensics</span>
+          <span>Penetration Testing</span>
+          <span>Full-Stack Web</span>
+        </div>
+      </div>
+
+      <div class="terminal" id="terminal">
+        <div class="terminal-titlebar">
+          <span class="dot dot-r"></span><span class="dot dot-y"></span><span class="dot dot-g"></span>
+          <span class="terminal-title">khaleel@secops: ~</span>
+        </div>
+        <div class="terminal-body" id="termBody">
+          <p class="term-line"><span class="prompt">guest@portfolio:~$</span> whoami</p>
+        </div>
+        <div class="terminal-input-row">
+          <span class="prompt">guest@portfolio:~$</span>
+          <input type="text" id="termInput" autocomplete="off" spellcheck="false" aria-label="Terminal command input" placeholder="type help">
+        </div>
+        <div class="terminal-hint">try: <button data-cmd="help">help</button> <button data-cmd="skills">skills</button> <button data-cmd="projects">projects</button> <button data-cmd="resume">resume</button></div>
+      </div>
+    </div>
+    <div class="scroll-cue" aria-hidden="true"><span></span></div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="about" id="about">
+    <div class="section-head">
+      <span class="tag-idx">01 / about</span>
+      <h2>Behind the terminal</h2>
+    </div>
+    <div class="about-grid">
+      <div class="neofetch" role="img" aria-label="System info card summarizing background">
+        <div class="neofetch-header">khaleel@secops</div>
+        <div class="neofetch-rule"></div>
+        <ul class="neofetch-list">
+          <li><span>OS</span>Cybersecurity + Web Development</li>
+          <li><span>Host</span>GMR Institute of Technology</li>
+          <li><span>Kernel</span>BTech CSE, Class of 2026</li>
+          <li><span>CGPA</span>7.31 / 10 (through 7th sem)</li>
+          <li><span>Shell</span>Python · JavaScript · SQL</li>
+          <li><span>Toolbelt</span>Burp Suite · Kali · Nmap · Metasploit · Wireshark</li>
+          <li><span>Location</span>Rajahmundry, Andhra Pradesh</li>
+          <li><span>Status</span>Open to cybersecurity &amp; dev roles</li>
+        </ul>
+        <div class="neofetch-swatches" aria-hidden="true">
+          <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+        </div>
+      </div>
+      <div class="about-copy">
+        <p>I'm a Computer Science student who ended up specializing in cybersecurity almost by accident —
+          the first time I found a real SQL injection in a training lab, I was hooked on the idea that
+          software has seams, and finding them is a skill you can actually get good at.</p>
+        <p>Since then I've split my time between two things: breaking web applications on purpose (so
+          someone else doesn't do it by accident), and building small tools that make security and
+          investigative work faster — a hash cracker, a call-record mapping tool, an automated
+          vulnerability scanner. I like projects where the output is something a real investigator
+          or developer would actually use.</p>
+        <p>Outside of security work, I've spent time in digital forensics with the AP Police Cyber
+          Crime Department, tracing digital footprints across fraud cases — which sharpened how
+          carefully I think about evidence, chain of custody, and what "proof" actually requires.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section class="skills" id="skills">
+    <div class="section-head">
+      <span class="tag-idx">02 / skills</span>
+      <h2>Scan report</h2>
+      <p class="section-sub">A quick port-scan of what I bring to a team — grouped by category, not by
+        buzzword density.</p>
+    </div>
+    <div class="scan-report">
+      <div class="scan-row scan-head">
+        <span>CATEGORY</span><span>CAPABILITY</span><span>STATUS</span>
+      </div>
+
+      <div class="scan-row">
+        <span class="scan-cat">cyber-security</span>
+        <span class="scan-cap">
+          <span class="chip">Vulnerability Assessment</span>
+          <span class="chip">Penetration Testing</span>
+          <span class="chip">Network Security</span>
+        </span>
+        <span class="scan-status open">open</span>
+      </div>
+
+      <div class="scan-row">
+        <span class="scan-cat">languages/db</span>
+        <span class="scan-cap">
+          <span class="chip">Python</span><span class="chip">Java</span><span class="chip">C</span>
+          <span class="chip">SQL</span><span class="chip">PHP</span>
+        </span>
+        <span class="scan-status open">open</span>
+      </div>
+
+      <div class="scan-row">
+        <span class="scan-cat">web</span>
+        <span class="scan-cap">
+          <span class="chip">HTML5</span><span class="chip">CSS3</span><span class="chip">JavaScript (ES6+)</span>
+          <span class="chip">Leaflet.js</span><span class="chip">Responsive Design</span>
+        </span>
+        <span class="scan-status open">open</span>
+      </div>
+
+      <div class="scan-row">
+        <span class="scan-cat">security tools</span>
+        <span class="scan-cap">
+          <span class="chip">Burp Suite</span><span class="chip">Kali Linux</span><span class="chip">Nmap</span>
+          <span class="chip">Metasploit</span><span class="chip">Wireshark</span>
+        </span>
+        <span class="scan-status open">open</span>
+      </div>
+
+      <div class="scan-row">
+        <span class="scan-cat">tooling</span>
+        <span class="scan-cap">
+          <span class="chip">Git/GitHub</span><span class="chip">CI/CD</span><span class="chip">VS Code</span>
+          <span class="chip">Linux CLI</span>
+        </span>
+        <span class="scan-status open">open</span>
+      </div>
+
+      <div class="scan-row">
+        <span class="scan-cat">soft skills</span>
+        <span class="scan-cap">
+          <span class="chip chip-alt">Analytical Thinking</span><span class="chip chip-alt">Leadership</span>
+          <span class="chip chip-alt">Team Collaboration</span><span class="chip chip-alt">Adaptability</span>
+          <span class="chip chip-alt">Public Speaking</span>
+        </span>
+        <span class="scan-status open">open</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section class="experience" id="experience">
+    <div class="section-head">
+      <span class="tag-idx">03 / experience</span>
+      <h2>Log history</h2>
+    </div>
+    <div class="log-list">
+      <article class="log-entry">
+        <div class="log-time">[2025-07 → 2025-11]</div>
+        <div class="log-body">
+          <h3>Cyber Security Intern — <span>Cyber Crime Department, AP Police</span></h3>
+          <p class="log-loc">Vizag City, AP</p>
+          <ul>
+            <li>Used forensic tools including Hancom Mobile and a Tableau write blocker to extract and
+              analyze data from seized devices while preserving chain of custody.</li>
+            <li>Supported investigators across 10+ financial fraud and social media crime cases by
+              identifying suspect IP addresses and tracing digital footprints.</li>
+            <li>Built a working understanding of network security and ethical hacking through
+              real casework rather than lab exercises.</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="log-entry">
+        <div class="log-time">[2024-06 → 2024-07]</div>
+        <div class="log-body">
+          <h3>Cyber Security Intern — <span>Krify Software Technologies Pvt Ltd.</span></h3>
+          <p class="log-loc">Kakinada, AP</p>
+          <ul>
+            <li>Ran vulnerability assessments and penetration tests against live web applications.</li>
+            <li>Used Burp Suite hands-on to identify and exploit vulnerabilities in production-style apps.</li>
+            <li>Documented 15+ discovered vulnerabilities and worked with developers to patch and harden them.</li>
+          </ul>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section class="projects" id="projects">
+    <div class="section-head">
+      <span class="tag-idx">04 / projects</span>
+      <h2>Case files</h2>
+      <p class="section-sub">Tools I built to solve a specific, real problem — not tutorials.</p>
+    </div>
+    <div class="case-grid">
+      <article class="case-card">
+        <div class="case-header">
+          <span class="case-id">CASE-0x4A2</span>
+          <span class="case-status">closed</span>
+        </div>
+        <h3>Hash Password Value Cracker</h3>
+        <p class="case-stack">Python · Web APIs · Multithreading</p>
+        <ul>
+          <li>Multi-threaded tool that cracks MD5, SHA-1, and SHA-256 hashes via dictionary attack.</li>
+          <li>Integrated 3+ breach-lookup APIs to flag leaked passwords in under 10 seconds.</li>
+          <li>Optimized wordlist processing to handle 1M+ entries on minimal RAM.</li>
+        </ul>
+      </article>
+
+      <article class="case-card">
+        <div class="case-header">
+          <span class="case-id">CASE-0x7F1</span>
+          <span class="case-status">closed</span>
+        </div>
+        <h3>Cybercrime CDR Investigation Tool</h3>
+        <p class="case-stack">JavaScript · Leaflet.js · Spatial Analysis</p>
+        <ul>
+          <li>Parses Call Detail Records and plots suspect movement across mapped cell tower locations.</li>
+          <li>Mapped 500+ tower locations for tracking and pattern analysis.</li>
+          <li>Interactive dashboard visualized movement across 10+ crime scenes for investigators.</li>
+        </ul>
+      </article>
+
+      <article class="case-card">
+        <div class="case-header">
+          <span class="case-id">CASE-0x9C3</span>
+          <span class="case-status">closed</span>
+        </div>
+        <h3>Web Vulnerability Scanner</h3>
+        <p class="case-stack">Python · Kali Linux Toolchain</p>
+        <ul>
+          <li>Automates Linux security tools to flag SQLi and XSS flaws across 50+ unique endpoints.</li>
+          <li>Auto-generates audit reports detailing findings and remediation steps.</li>
+          <li>Tuned scan parameters to cut false positives and improve detection accuracy.</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <!-- CERTIFICATIONS -->
+  <section class="certifications" id="certifications">
+    <div class="section-head">
+      <span class="tag-idx">05 / certifications</span>
+      <h2>Credentials on file</h2>
+    </div>
+    <div class="cert-grid">
+      <div class="cert-badge"><span class="cert-mark">✓</span><div><h4>Cybersecurity Fundamentals</h4><p>IBM SkillsBuild</p></div></div>
+      <div class="cert-badge"><span class="cert-mark">✓</span><div><h4>Introduction to Cybersecurity</h4><p>Cisco Networking Academy</p></div></div>
+      <div class="cert-badge"><span class="cert-mark">✓</span><div><h4>Cyber Resilience Foundations</h4><p>Cohesity · IBM SkillsBuild</p></div></div>
+      <div class="cert-badge"><span class="cert-mark">✓</span><div><h4>Ethical Hacker</h4><p>Cisco Networking Academy</p></div></div>
+      <div class="cert-badge"><span class="cert-mark">✓</span><div><h4>Introduction to Generative AI</h4><p>Coursera</p></div></div>
+      <div class="cert-badge"><span class="cert-mark">✓</span><div><h4>Cybersecurity Architecture</h4><p>Coursera</p></div></div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="contact" id="contact">
+    <div class="contact-inner">
+      <div class="section-head">
+        <span class="tag-idx">06 / contact</span>
+        <h2>Open a channel</h2>
+        <p class="section-sub">Recruiting for a security or dev role, or just want to talk about a project? Reach out directly.</p>
+      </div>
+      <div class="contact-grid">
+        <a class="contact-card" href="mailto:abdulkhaleel.rak@gmail.com">
+          <span class="contact-label">email</span>
+          <span class="contact-value">abdulkhaleel.rak@gmail.com</span>
+        </a>
+        <a class="contact-card" href="tel:+919014498533">
+          <span class="contact-label">phone</span>
+          <span class="contact-value">+91 90144 98533</span>
+        </a>
+        <div class="contact-card contact-card-static">
+          <span class="contact-label">location</span>
+          <span class="contact-value">Rajahmundry, Andhra Pradesh</span>
+        </div>
+        <button class="contact-card contact-card-button" id="openResumeContact">
+          <span class="contact-label">resume</span>
+          <span class="contact-value">view_resume.pdf →</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <p>Designed &amp; built by Abdul Khaleelulla Sharief · <span id="year"></span></p>
+  <p class="footer-sub">Built as part of the TCS iLP program.</p>
+</footer>
+
+<!-- RESUME MODAL -->
+<div class="modal-backdrop" id="resumeModal" aria-hidden="true">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="resumeModalTitle">
+    <div class="modal-header">
+      <span id="resumeModalTitle">resume.pdf</span>
+      <div class="modal-actions">
+        <a href="data:application/pdf;base64,JVBERi0xLjQKJZOMi54gUmVwb3J0TGFiIEdlbmVyYXRlZCBQREYgZG9jdW1lbnQgKG9wZW5zb3VyY2UpCjEgMCBvYmoKPDwKL0YxIDIgMCBSIC9GMiAzIDAgUiAvRjMgNCAwIFIKPj4KZW5kb2JqCjIgMCBvYmoKPDwKL0Jhc2VGb250IC9IZWx2ZXRpY2EgL0VuY29kaW5nIC9XaW5BbnNpRW5jb2RpbmcgL05hbWUgL0YxIC9TdWJ0eXBlIC9UeXBlMSAvVHlwZSAvRm9udAo+PgplbmRvYmoKMyAwIG9iago8PAovQmFzZUZvbnQgL0hlbHZldGljYS1Cb2xkIC9FbmNvZGluZyAvV2luQW5zaUVuY29kaW5nIC9OYW1lIC9GMiAvU3VidHlwZSAvVHlwZTEgL1R5cGUgL0ZvbnQKPj4KZW5kb2JqCjQgMCBvYmoKPDwKL0Jhc2VGb250IC9IZWx2ZXRpY2EtT2JsaXF1ZSAvRW5jb2RpbmcgL1dpbkFuc2lFbmNvZGluZyAvTmFtZSAvRjMgL1N1YnR5cGUgL1R5cGUxIC9UeXBlIC9Gb250Cj4+CmVuZG9iago1IDAgb2JqCjw8Ci9Db250ZW50cyAxMCAwIFIgL01lZGlhQm94IFsgMCAwIDYxMiA3OTIgXSAvUGFyZW50IDkgMCBSIC9SZXNvdXJjZXMgPDwKL0ZvbnQgMSAwIFIgL1Byb2NTZXQgWyAvUERGIC9UZXh0IC9JbWFnZUIgL0ltYWdlQyAvSW1hZ2VJIF0KPj4gL1JvdGF0ZSAwIC9UcmFucyA8PAoKPj4gCiAgL1R5cGUgL1BhZ2UKPj4KZW5kb2JqCjYgMCBvYmoKPDwKL0NvbnRlbnRzIDExIDAgUiAvTWVkaWFCb3ggWyAwIDAgNjEyIDc5MiBdIC9QYXJlbnQgOSAwIFIgL1Jlc291cmNlcyA8PAovRm9udCAxIDAgUiAvUHJvY1NldCBbIC9QREYgL1RleHQgL0ltYWdlQiAvSW1hZ2VDIC9JbWFnZUkgXQo+PiAvUm90YXRlIDAgL1RyYW5zIDw8Cgo+PiAKICAvVHlwZSAvUGFnZQo+PgplbmRvYmoKNyAwIG9iago8PAovUGFnZU1vZGUgL1VzZU5vbmUgL1BhZ2VzIDkgMCBSIC9UeXBlIC9DYXRhbG9nCj4+CmVuZG9iago4IDAgb2JqCjw8Ci9BdXRob3IgKFwoYW5vbnltb3VzXCkpIC9DcmVhdGlvbkRhdGUgKEQ6MjAyNjA3MTUwMzA5MDkrMDAnMDAnKSAvQ3JlYXRvciAoXCh1bnNwZWNpZmllZFwpKSAvS2V5d29yZHMgKCkgL01vZERhdGUgKEQ6MjAyNjA3MTUwMzA5MDkrMDAnMDAnKSAvUHJvZHVjZXIgKFJlcG9ydExhYiBQREYgTGlicmFyeSAtIFwob3BlbnNvdXJjZVwpKSAKICAvU3ViamVjdCAoXCh1bnNwZWNpZmllZFwpKSAvVGl0bGUgKFwoYW5vbnltb3VzXCkpIC9UcmFwcGVkIC9GYWxzZQo+PgplbmRvYmoKOSAwIG9iago8PAovQ291bnQgMiAvS2lkcyBbIDUgMCBSIDYgMCBSIF0gL1R5cGUgL1BhZ2VzCj4+CmVuZG9iagoxMCAwIG9iago8PAovRmlsdGVyIFsgL0FTQ0lJODVEZWNvZGUgL0ZsYXRlRGVjb2RlIF0gL0xlbmd0aCAyNTQ5Cj4+CnN0cmVhbQpHYXRtPD4/QmgsJnE5UlZlQjlrcTM/ZisobSYsS1ctazg6U18zb2AmbnRlbnJrVE5OMUc8LmUxUk5JJG5sMl1cZlw1Y2dAODMxbmxsRHBxMDw1SCcsSWVzYClpSWhcKUhmUzFAMSpgdS9ZMSRvUHJRM0BCNDVUNzVVS1ZQNlgzLnBMI2hSN2ItR0VZX1kmcnMjZjs+aVREOkNYWGp1XFtkRDhcZTwiT1U1ZCZXIVNqPWc3J2hhdDtoV2NtNTo/bWJ1UlRPTTc2LExdLjVBRV1FRjZwblc2a2teV1MiUDkyWFcmKylTQCYkLF1KcExEQmNBN2FFcnJSR3FAL2IjOTpHLVNxJEIiMWRCR1tASChUUTFjOmUqX3FiK1Ztb2ojTmlIX2gpSkxSNXBJVFVSNGE7Yy0rZ3FgNT1CaT1hSmpGV0hEZlN0ZVhrUDNkaV0kYiRQPnVLUUFvI0dHOS4mKlFAMGRVNGtmPGtaZFcoU2k2YCFfOihjVDZjKVcjMVs3Wz8mV1BfaiVtNTQoZUdVSVpxN2IiQG5uUGszLylLLUFFbStlRlJdPEs9OUNaWz9tPW5EMydFVj4tbzQyKmc9bFgnTG1eXldFNWRUQ01AVDQiQyJZMnAhTSpBJllSYGQ0O08paU80Oi5VUmtZZG51OTJCa1ppYCk+ZlJwUmZ0UlVQVT1nWywjbDxWND06a0JtcmcwVC5mSVI+SFY1T21rZSFBNU9oQCFSOipNZXRWWituMClDSGloLWgoUUE5bl9dXVkzYiIuVCo8Qjc6LyRiLT9vOS43M1lHS1hSJm5rST4oUlNVYCk0Nj0yZmNKbydlK2gxTlw1OzY+LEc/Rm11RV84LHM+Mm5MTHBHRTVEUShwayM2N09ga0c8LC9OS3JqWjdxUzY5TkIwckZPTzNkbCxqQWc3bFtSc09YKSkkS24yISY/bCYwNzROYlwtKTswXytfR1swZjJSJDpDL0U5XyopbmdoalNaN25YL25DPzIyS0tKMj9nYSZAPlgwUWY4Uyk8JGJfWGM7YmRWdF5qZidYX3FIP2Rpay9ubFI3XSpEVzZYNSdYKy0hYCdFSldzJz8xdGpuXzpTOFtTXiMvdEhGUWBcJjczSmgrXCstTypfck5HRSJFdV85Nj5RKTYlXiNCWz1CUC5SZFw2V2U4bkZqbzEpY1NEYTVUTTN1OkBTQ0xTRWQ8XjslNmVTOjxKQ0ROOnBoamEwOzhNdXQoLTNCQzttR2whYGxEUi9tKERHdVFEWFZpInJJXDs4UldlYWVZJy4uKTtyIllkaj42b25WN0hIQGYhSyo5Tj1UUCM8XUZJXj0rT2YxbDNCKWRRYmRXIy9sNVpMUVRKISsidCsycmFhJSpRIyljallhQmUnTi5GPDw+ZVVLUFFwQllGK2ZlUCckLl4/Py1ZRkdvI0VdYyMmXFs0PEwvMm4ySzJTSXNiRG8oMFk5YT1iRCE/XDBkcURURSQvIXNQaC9OdGsyXnRyOy1jdUZuZyx0QkxDM1ovWjdmQ0ljPj1RXDBEbkM6Ukc6KnNWayM0KjRnQ0YtUWUyYUZXNERYTGVZLmFfKE09WFwuXyNEaSI9Vj9tTXVKUDElPzo9VkhaRTFqSjxTNnROcjNlSzd0LDJabC9AOmcsakI/SkAwSTZqTCFUby0xS0ozWUJDJnRNVEVkTm08TDhHVEYoSDQrL0kibTRDaURpYVg2PFpXYzxKPWkkQU1GXDZmSDpPM3U3IyExV00hO0InZzFNUF1fRG9uJFxEaG4vaEpkdXI+WV9XWEFkQFxXZVlgSnQuaVpyJVRdai4+VCRWNyZeWGhxYGRlL2ZLR3UqSUNEaD0/LTw0cTlBPXFVOmlmNHFFOikkbzwzXFBVRFZdK1lNSW1jY0Q+O25aWGwvWjYxMjhGMmQyW2JNczlkbm9pczo4RCJLUmwtZi1cYlZBKW5aUGUzLFA2OGJPKXRvWC1pSnRwbl0+L3Eva1U+aWhLWDxoWCk4VlBtV0ckUTdhNWdiWENxNXI/cChxcCVsQ2wrMXBmUC9tbDFobCk9OC1vLi08OVBKNCdBbWxQPUdAWG5MV0ZHYWNVN3FmIl5lYUpUbkYuSzNHQmY1JUdxQDlbOjFNTCFyVWJGa05zQkhOVFEhTXNSP1BnMXNtbmcnLHInO0w1MUl0Zk9gPVMmbEtOSDcpWFRNXlA/VU4wOjhFaiZRdF1ONWksP2UpYj9qLEsnPSRdbiVJJGc6Q1xUaVosZENXX1dbJy9IQyVBZ2BfdFVKaTQkJ1RfYUIoOkc4WzE2RmI+T1lNS0YkUjdOaVxTNzBiYnAlKT1mKDdYTkY2PGg2ayc0YGhZSGBrLjJZQWZWKUxRcEsoN1haLzgtJnM1J1NcKTJhUWxSOlY4WTM2WWJ0PjJiMS42ViIjSkE7cC5nOzYoRnQ/M2JsYHEuXzBKSFIpdGdaU0JqUSpLVUVZT0FSZzxOcUVNa21tT1RuVicoRnAyUFhkRSY1VHNMW2VYKiptZTI0Pj1tLEhvTDlJSTAzNVctcnNdSGpwakdhSjZSMiowOkgvS2osQUZIZGA+UFRpdCZMXyg/XFRSMEdNPUQuayxqVGJKQyMocmxBLmVHXzQxZWA5TWpWazRkK2dVTVw1L0shXzE6bWArazh1O0BmPzBiYydFJ2NiOFtAbklQaTAiL18mZSNgLT5qJylvcCxrcUchbGFALyxZUDZMREA8LHRbR011SzlaZWltRE5BLC1cXz1RVm9kWT1MbzsnTzxGRWwmUmNUcGVORHNOJlsxKC8tPENOZ3FiSkouJCIqYEpOYURPPnRzOS9CKHQxdFdwZjxzL1IlOktMISY2MDNhYkxzPDw4I3BOcj0jZkNIL2hvWG9aKENRMDZfRmduPGBLTSQhPz5VJ29OJVhNN2JwM1xVMEFTdDI/N2JeWEBxPCFILEsmNVUkdWpHYCIjOz8zKC01RXFKKSNdOF0oZ1UqbW5GLy8xWEJqTydaOSk+a1g7M1MpUE1eKjFdYCI8QDQiOTFfR3M0Qk5rLlo2SV8uYjkzdVhtdUFsTip0XzEuaXAtayEwMkdPSjkuPlpmW3I3RipGUmZoT1JpX0hKYFpsMGBuRHJxUEFjVVBZZURiaVgzRiReQXNQLmEwSWUlTyIsOCMyPzgoLCpGczRTcC4hYSplZGNOWjE7dTYqXS4taydALmNCLktRXF8qSDQjMyEzMiVlL1N1Ni04ImxkRlNkN11aMSJzLGQsJzdiTiY1U2ohJ2ZkVU8kVWFDbDg1RmpFPSg9W0o+Kj0qPCNBVVcjUyRNQHJmVGZIaVpGVDFqK1VdRl5VM0JHWVtyYkheRXJSaENjLFxyMVc2O21FKWEmQipgdUE0bWteMHIxbitHISdhPXU/RDVCSTksVnV+PmVuZHN0cmVhbQplbmRvYmoKMTEgMCBvYmoKPDwKL0ZpbHRlciBbIC9BU0NJSTg1RGVjb2RlIC9GbGF0ZURlY29kZSBdIC9MZW5ndGggOTk0Cj4+CnN0cmVhbQpHYXRVcT5BcjdVJjtCJDUvKj0rbSJdU2NELnQyVDFBQ29JTURcZE5qVGU/ZzdRRF5RTVEpJ3JDVS1IQFphXEhjNCNjTSxSRStHK21oakg6PCRyWyg4ckVuNFg+Wkw6UTJNM1E5QydXRUNSNmJzIzJxPm1mTXNSZmtTZ1RrJCg0ITRIJUsmP1VUPWFyT1wiOzRAcDQ/QEc5bjFlTi5KcVNPQTArTm5wK0BqZ1xFWlRpJkUkYik4OCZRKGtiQkw5Xy0uOlYwKjhNdEgxXDxWPi9OMyU1b1NVU1pxZVMvRSQ0JEU6JmNDM2NGNTIoMiJsRy9SXmInVEZOL3Fqci5bXEphYEZFOzZoTyh0SCxIOUNCc0lucDo4LDNRMiZTZjtNSTFVYEBdKHErbW5ZVmdUSSFPUzRBQz1lLVAsRSs+S1BOYC0xN2pdIjouY0QmJWxwTm1jJjdcREg4KydQQnNGWztmLzc0IiheJTgrVGlfclBqblFzLnBXITxJQmNvUU8xLkc6bFRKZSYsVFNhSSMpTlFdZEtpYGBKbkpVKGtRQj9aPVFkYD9iM1VSXSdfMjleIVJtVmhtdHElYEhoYVlqTCsyT147YE1XcCRIKW5cXTAlYiolbjsoMjE+VF1BRUItLi9LJUomSVtxOCVQSG5kQThmNkJQdGdISDpnKXFjSCtEJkQ3UUlCVDFJbStKJGFvXWsnbjtYPzctUixjRjNeJWM2UEtxL3RpTy1cLEZvJDVWJiVLVlEoL0taaDdsbiJdcG41VTlAX2RYQTEobkhdTyJoT2t0Wj8rRTdkNCNGXFlkSCtVJ1BfO2E3OigiWkBWWnN0Lk09SVpiYUBrYVJLTERHKWNTWDZsTj1TajchVU1sNEttSSg5Y245IUVKYC42MXMiQTxgTyI+cCw0KCFWI2QqYjZnTEYmUjokV1dlNzZwOnAtczAidTYtLylzNjRdU1dpVC1UaUskTjxsYl5CM2xQR0dOLy5uVz9pRkVzOyIrTl1zYVtUcmFXJEInXlxDNSs5Z0I9dUQvRExNLGJnPiRTc1gocTdramBdXyhqal9EXTUyTlZXazdIRWw3WXMpUGZYSVJPMkhQQ0ZwJmYkcmoyPiJERW90USU3R1g/aC89M0xtJGVPb1FIK2ZxcCRtYEwobjZmT2xbXWtvXUA8M0VOMkNrWGNBYlM8MD1bZk5OWTs0RlBKOy4hR0NTUGFhSUlJb0lqXGxFNzoiWVpqNDg9JDZJYTFtYC1YRmxsY0MrLC9wdEtOOm5FJSUyUz49aHU5QnNJRTtKKytPIjYvKSVYTTN1Xy1bITVEQjRXKj1SL34+ZW5kc3RyZWFtCmVuZG9iagp4cmVmCjAgMTIKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDYxIDAwMDAwIG4gCjAwMDAwMDAxMTIgMDAwMDAgbiAKMDAwMDAwMDIxOSAwMDAwMCBuIAowMDAwMDAwMzMxIDAwMDAwIG4gCjAwMDAwMDA0NDYgMDAwMDAgbiAKMDAwMDAwMDY0MCAwMDAwMCBuIAowMDAwMDAwODM0IDAwMDAwIG4gCjAwMDAwMDA5MDIgMDAwMDAgbiAKMDAwMDAwMTE4MiAwMDAwMCBuIAowMDAwMDAxMjQ3IDAwMDAwIG4gCjAwMDAwMDM4ODggMDAwMDAgbiAKdHJhaWxlcgo8PAovSUQgCls8Yjc0YTU4OGI2OWVjYjZkZmZhZWU3NTBiMWZkNzVkMDE+PGI3NGE1ODhiNjllY2I2ZGZmYWVlNzUwYjFmZDc1ZDAxPl0KJSBSZXBvcnRMYWIgZ2VuZXJhdGVkIFBERiBkb2N1bWVudCAtLSBkaWdlc3QgKG9wZW5zb3VyY2UpCgovSW5mbyA4IDAgUgovUm9vdCA3IDAgUgovU2l6ZSAxMgo+PgpzdGFydHhyZWYKNDk3MwolJUVPRgo=" download="Abdul_Khaleelulla_Sharief_Resume.pdf" class="btn btn-ghost btn-sm">Download</a>
+        <button class="modal-close" id="closeResumeModal" aria-label="Close">✕</button>
+      </div>
+    </div>
+    <iframe id="resumeFrame" src="" title="Resume PDF preview"></iframe>
+  </div>
+</div>
+
+<script>
+// ============================================================
+// Resume modal
+// ============================================================
+const resumeModal = document.getElementById('resumeModal');
+const resumeFrame = document.getElementById('resumeFrame');
+const RESUME_PATH = 'data:application/pdf;base64,JVBERi0xLjQKJZOMi54gUmVwb3J0TGFiIEdlbmVyYXRlZCBQREYgZG9jdW1lbnQgKG9wZW5zb3VyY2UpCjEgMCBvYmoKPDwKL0YxIDIgMCBSIC9GMiAzIDAgUiAvRjMgNCAwIFIKPj4KZW5kb2JqCjIgMCBvYmoKPDwKL0Jhc2VGb250IC9IZWx2ZXRpY2EgL0VuY29kaW5nIC9XaW5BbnNpRW5jb2RpbmcgL05hbWUgL0YxIC9TdWJ0eXBlIC9UeXBlMSAvVHlwZSAvRm9udAo+PgplbmRvYmoKMyAwIG9iago8PAovQmFzZUZvbnQgL0hlbHZldGljYS1Cb2xkIC9FbmNvZGluZyAvV2luQW5zaUVuY29kaW5nIC9OYW1lIC9GMiAvU3VidHlwZSAvVHlwZTEgL1R5cGUgL0ZvbnQKPj4KZW5kb2JqCjQgMCBvYmoKPDwKL0Jhc2VGb250IC9IZWx2ZXRpY2EtT2JsaXF1ZSAvRW5jb2RpbmcgL1dpbkFuc2lFbmNvZGluZyAvTmFtZSAvRjMgL1N1YnR5cGUgL1R5cGUxIC9UeXBlIC9Gb250Cj4+CmVuZG9iago1IDAgb2JqCjw8Ci9Db250ZW50cyAxMCAwIFIgL01lZGlhQm94IFsgMCAwIDYxMiA3OTIgXSAvUGFyZW50IDkgMCBSIC9SZXNvdXJjZXMgPDwKL0ZvbnQgMSAwIFIgL1Byb2NTZXQgWyAvUERGIC9UZXh0IC9JbWFnZUIgL0ltYWdlQyAvSW1hZ2VJIF0KPj4gL1JvdGF0ZSAwIC9UcmFucyA8PAoKPj4gCiAgL1R5cGUgL1BhZ2UKPj4KZW5kb2JqCjYgMCBvYmoKPDwKL0NvbnRlbnRzIDExIDAgUiAvTWVkaWFCb3ggWyAwIDAgNjEyIDc5MiBdIC9QYXJlbnQgOSAwIFIgL1Jlc291cmNlcyA8PAovRm9udCAxIDAgUiAvUHJvY1NldCBbIC9QREYgL1RleHQgL0ltYWdlQiAvSW1hZ2VDIC9JbWFnZUkgXQo+PiAvUm90YXRlIDAgL1RyYW5zIDw8Cgo+PiAKICAvVHlwZSAvUGFnZQo+PgplbmRvYmoKNyAwIG9iago8PAovUGFnZU1vZGUgL1VzZU5vbmUgL1BhZ2VzIDkgMCBSIC9UeXBlIC9DYXRhbG9nCj4+CmVuZG9iago4IDAgb2JqCjw8Ci9BdXRob3IgKFwoYW5vbnltb3VzXCkpIC9DcmVhdGlvbkRhdGUgKEQ6MjAyNjA3MTUwMzA5MDkrMDAnMDAnKSAvQ3JlYXRvciAoXCh1bnNwZWNpZmllZFwpKSAvS2V5d29yZHMgKCkgL01vZERhdGUgKEQ6MjAyNjA3MTUwMzA5MDkrMDAnMDAnKSAvUHJvZHVjZXIgKFJlcG9ydExhYiBQREYgTGlicmFyeSAtIFwob3BlbnNvdXJjZVwpKSAKICAvU3ViamVjdCAoXCh1bnNwZWNpZmllZFwpKSAvVGl0bGUgKFwoYW5vbnltb3VzXCkpIC9UcmFwcGVkIC9GYWxzZQo+PgplbmRvYmoKOSAwIG9iago8PAovQ291bnQgMiAvS2lkcyBbIDUgMCBSIDYgMCBSIF0gL1R5cGUgL1BhZ2VzCj4+CmVuZG9iagoxMCAwIG9iago8PAovRmlsdGVyIFsgL0FTQ0lJODVEZWNvZGUgL0ZsYXRlRGVjb2RlIF0gL0xlbmd0aCAyNTQ5Cj4+CnN0cmVhbQpHYXRtPD4/QmgsJnE5UlZlQjlrcTM/ZisobSYsS1ctazg6U18zb2AmbnRlbnJrVE5OMUc8LmUxUk5JJG5sMl1cZlw1Y2dAODMxbmxsRHBxMDw1SCcsSWVzYClpSWhcKUhmUzFAMSpgdS9ZMSRvUHJRM0BCNDVUNzVVS1ZQNlgzLnBMI2hSN2ItR0VZX1kmcnMjZjs+aVREOkNYWGp1XFtkRDhcZTwiT1U1ZCZXIVNqPWc3J2hhdDtoV2NtNTo/bWJ1UlRPTTc2LExdLjVBRV1FRjZwblc2a2teV1MiUDkyWFcmKylTQCYkLF1KcExEQmNBN2FFcnJSR3FAL2IjOTpHLVNxJEIiMWRCR1tASChUUTFjOmUqX3FiK1Ztb2ojTmlIX2gpSkxSNXBJVFVSNGE7Yy0rZ3FgNT1CaT1hSmpGV0hEZlN0ZVhrUDNkaV0kYiRQPnVLUUFvI0dHOS4mKlFAMGRVNGtmPGtaZFcoU2k2YCFfOihjVDZjKVcjMVs3Wz8mV1BfaiVtNTQoZUdVSVpxN2IiQG5uUGszLylLLUFFbStlRlJdPEs9OUNaWz9tPW5EMydFVj4tbzQyKmc9bFgnTG1eXldFNWRUQ01AVDQiQyJZMnAhTSpBJllSYGQ0O08paU80Oi5VUmtZZG51OTJCa1ppYCk+ZlJwUmZ0UlVQVT1nWywjbDxWND06a0JtcmcwVC5mSVI+SFY1T21rZSFBNU9oQCFSOipNZXRWWituMClDSGloLWgoUUE5bl9dXVkzYiIuVCo8Qjc6LyRiLT9vOS43M1lHS1hSJm5rST4oUlNVYCk0Nj0yZmNKbydlK2gxTlw1OzY+LEc/Rm11RV84LHM+Mm5MTHBHRTVEUShwayM2N09ga0c8LC9OS3JqWjdxUzY5TkIwckZPTzNkbCxqQWc3bFtSc09YKSkkS24yISY/bCYwNzROYlwtKTswXytfR1swZjJSJDpDL0U5XyopbmdoalNaN25YL25DPzIyS0tKMj9nYSZAPlgwUWY4Uyk8JGJfWGM7YmRWdF5qZidYX3FIP2Rpay9ubFI3XSpEVzZYNSdYKy0hYCdFSldzJz8xdGpuXzpTOFtTXiMvdEhGUWBcJjczSmgrXCstTypfck5HRSJFdV85Nj5RKTYlXiNCWz1CUC5SZFw2V2U4bkZqbzEpY1NEYTVUTTN1OkBTQ0xTRWQ8XjslNmVTOjxKQ0ROOnBoamEwOzhNdXQoLTNCQzttR2whYGxEUi9tKERHdVFEWFZpInJJXDs4UldlYWVZJy4uKTtyIllkaj42b25WN0hIQGYhSyo5Tj1UUCM8XUZJXj0rT2YxbDNCKWRRYmRXIy9sNVpMUVRKISsidCsycmFhJSpRIyljallhQmUnTi5GPDw+ZVVLUFFwQllGK2ZlUCckLl4/Py1ZRkdvI0VdYyMmXFs0PEwvMm4ySzJTSXNiRG8oMFk5YT1iRCE/XDBkcURURSQvIXNQaC9OdGsyXnRyOy1jdUZuZyx0QkxDM1ovWjdmQ0ljPj1RXDBEbkM6Ukc6KnNWayM0KjRnQ0YtUWUyYUZXNERYTGVZLmFfKE09WFwuXyNEaSI9Vj9tTXVKUDElPzo9VkhaRTFqSjxTNnROcjNlSzd0LDJabC9AOmcsakI/SkAwSTZqTCFUby0xS0ozWUJDJnRNVEVkTm08TDhHVEYoSDQrL0kibTRDaURpYVg2PFpXYzxKPWkkQU1GXDZmSDpPM3U3IyExV00hO0InZzFNUF1fRG9uJFxEaG4vaEpkdXI+WV9XWEFkQFxXZVlgSnQuaVpyJVRdai4+VCRWNyZeWGhxYGRlL2ZLR3UqSUNEaD0/LTw0cTlBPXFVOmlmNHFFOikkbzwzXFBVRFZdK1lNSW1jY0Q+O25aWGwvWjYxMjhGMmQyW2JNczlkbm9pczo4RCJLUmwtZi1cYlZBKW5aUGUzLFA2OGJPKXRvWC1pSnRwbl0+L3Eva1U+aWhLWDxoWCk4VlBtV0ckUTdhNWdiWENxNXI/cChxcCVsQ2wrMXBmUC9tbDFobCk9OC1vLi08OVBKNCdBbWxQPUdAWG5MV0ZHYWNVN3FmIl5lYUpUbkYuSzNHQmY1JUdxQDlbOjFNTCFyVWJGa05zQkhOVFEhTXNSP1BnMXNtbmcnLHInO0w1MUl0Zk9gPVMmbEtOSDcpWFRNXlA/VU4wOjhFaiZRdF1ONWksP2UpYj9qLEsnPSRdbiVJJGc6Q1xUaVosZENXX1dbJy9IQyVBZ2BfdFVKaTQkJ1RfYUIoOkc4WzE2RmI+T1lNS0YkUjdOaVxTNzBiYnAlKT1mKDdYTkY2PGg2ayc0YGhZSGBrLjJZQWZWKUxRcEsoN1haLzgtJnM1J1NcKTJhUWxSOlY4WTM2WWJ0PjJiMS42ViIjSkE7cC5nOzYoRnQ/M2JsYHEuXzBKSFIpdGdaU0JqUSpLVUVZT0FSZzxOcUVNa21tT1RuVicoRnAyUFhkRSY1VHNMW2VYKiptZTI0Pj1tLEhvTDlJSTAzNVctcnNdSGpwakdhSjZSMiowOkgvS2osQUZIZGA+UFRpdCZMXyg/XFRSMEdNPUQuayxqVGJKQyMocmxBLmVHXzQxZWA5TWpWazRkK2dVTVw1L0shXzE6bWArazh1O0BmPzBiYydFJ2NiOFtAbklQaTAiL18mZSNgLT5qJylvcCxrcUchbGFALyxZUDZMREA8LHRbR011SzlaZWltRE5BLC1cXz1RVm9kWT1MbzsnTzxGRWwmUmNUcGVORHNOJlsxKC8tPENOZ3FiSkouJCIqYEpOYURPPnRzOS9CKHQxdFdwZjxzL1IlOktMISY2MDNhYkxzPDw4I3BOcj0jZkNIL2hvWG9aKENRMDZfRmduPGBLTSQhPz5VJ29OJVhNN2JwM1xVMEFTdDI/N2JeWEBxPCFILEsmNVUkdWpHYCIjOz8zKC01RXFKKSNdOF0oZ1UqbW5GLy8xWEJqTydaOSk+a1g7M1MpUE1eKjFdYCI8QDQiOTFfR3M0Qk5rLlo2SV8uYjkzdVhtdUFsTip0XzEuaXAtayEwMkdPSjkuPlpmW3I3RipGUmZoT1JpX0hKYFpsMGBuRHJxUEFjVVBZZURiaVgzRiReQXNQLmEwSWUlTyIsOCMyPzgoLCpGczRTcC4hYSplZGNOWjE7dTYqXS4taydALmNCLktRXF8qSDQjMyEzMiVlL1N1Ni04ImxkRlNkN11aMSJzLGQsJzdiTiY1U2ohJ2ZkVU8kVWFDbDg1RmpFPSg9W0o+Kj0qPCNBVVcjUyRNQHJmVGZIaVpGVDFqK1VdRl5VM0JHWVtyYkheRXJSaENjLFxyMVc2O21FKWEmQipgdUE0bWteMHIxbitHISdhPXU/RDVCSTksVnV+PmVuZHN0cmVhbQplbmRvYmoKMTEgMCBvYmoKPDwKL0ZpbHRlciBbIC9BU0NJSTg1RGVjb2RlIC9GbGF0ZURlY29kZSBdIC9MZW5ndGggOTk0Cj4+CnN0cmVhbQpHYXRVcT5BcjdVJjtCJDUvKj0rbSJdU2NELnQyVDFBQ29JTURcZE5qVGU/ZzdRRF5RTVEpJ3JDVS1IQFphXEhjNCNjTSxSRStHK21oakg6PCRyWyg4ckVuNFg+Wkw6UTJNM1E5QydXRUNSNmJzIzJxPm1mTXNSZmtTZ1RrJCg0ITRIJUsmP1VUPWFyT1wiOzRAcDQ/QEc5bjFlTi5KcVNPQTArTm5wK0BqZ1xFWlRpJkUkYik4OCZRKGtiQkw5Xy0uOlYwKjhNdEgxXDxWPi9OMyU1b1NVU1pxZVMvRSQ0JEU6JmNDM2NGNTIoMiJsRy9SXmInVEZOL3Fqci5bXEphYEZFOzZoTyh0SCxIOUNCc0lucDo4LDNRMiZTZjtNSTFVYEBdKHErbW5ZVmdUSSFPUzRBQz1lLVAsRSs+S1BOYC0xN2pdIjouY0QmJWxwTm1jJjdcREg4KydQQnNGWztmLzc0IiheJTgrVGlfclBqblFzLnBXITxJQmNvUU8xLkc6bFRKZSYsVFNhSSMpTlFdZEtpYGBKbkpVKGtRQj9aPVFkYD9iM1VSXSdfMjleIVJtVmhtdHElYEhoYVlqTCsyT147YE1XcCRIKW5cXTAlYiolbjsoMjE+VF1BRUItLi9LJUomSVtxOCVQSG5kQThmNkJQdGdISDpnKXFjSCtEJkQ3UUlCVDFJbStKJGFvXWsnbjtYPzctUixjRjNeJWM2UEtxL3RpTy1cLEZvJDVWJiVLVlEoL0taaDdsbiJdcG41VTlAX2RYQTEobkhdTyJoT2t0Wj8rRTdkNCNGXFlkSCtVJ1BfO2E3OigiWkBWWnN0Lk09SVpiYUBrYVJLTERHKWNTWDZsTj1TajchVU1sNEttSSg5Y245IUVKYC42MXMiQTxgTyI+cCw0KCFWI2QqYjZnTEYmUjokV1dlNzZwOnAtczAidTYtLylzNjRdU1dpVC1UaUskTjxsYl5CM2xQR0dOLy5uVz9pRkVzOyIrTl1zYVtUcmFXJEInXlxDNSs5Z0I9dUQvRExNLGJnPiRTc1gocTdramBdXyhqal9EXTUyTlZXazdIRWw3WXMpUGZYSVJPMkhQQ0ZwJmYkcmoyPiJERW90USU3R1g/aC89M0xtJGVPb1FIK2ZxcCRtYEwobjZmT2xbXWtvXUA8M0VOMkNrWGNBYlM8MD1bZk5OWTs0RlBKOy4hR0NTUGFhSUlJb0lqXGxFNzoiWVpqNDg9JDZJYTFtYC1YRmxsY0MrLC9wdEtOOm5FJSUyUz49aHU5QnNJRTtKKytPIjYvKSVYTTN1Xy1bITVEQjRXKj1SL34+ZW5kc3RyZWFtCmVuZG9iagp4cmVmCjAgMTIKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDYxIDAwMDAwIG4gCjAwMDAwMDAxMTIgMDAwMDAgbiAKMDAwMDAwMDIxOSAwMDAwMCBuIAowMDAwMDAwMzMxIDAwMDAwIG4gCjAwMDAwMDA0NDYgMDAwMDAgbiAKMDAwMDAwMDY0MCAwMDAwMCBuIAowMDAwMDAwODM0IDAwMDAwIG4gCjAwMDAwMDA5MDIgMDAwMDAgbiAKMDAwMDAwMTE4MiAwMDAwMCBuIAowMDAwMDAxMjQ3IDAwMDAwIG4gCjAwMDAwMDM4ODggMDAwMDAgbiAKdHJhaWxlcgo8PAovSUQgCls8Yjc0YTU4OGI2OWVjYjZkZmZhZWU3NTBiMWZkNzVkMDE+PGI3NGE1ODhiNjllY2I2ZGZmYWVlNzUwYjFmZDc1ZDAxPl0KJSBSZXBvcnRMYWIgZ2VuZXJhdGVkIFBERiBkb2N1bWVudCAtLSBkaWdlc3QgKG9wZW5zb3VyY2UpCgovSW5mbyA4IDAgUgovUm9vdCA3IDAgUgovU2l6ZSAxMgo+PgpzdGFydHhyZWYKNDk3MwolJUVPRgo=';
+
+function openResume(){
+  resumeFrame.src = RESUME_PATH;
+  resumeModal.classList.add('open');
+  resumeModal.setAttribute('aria-hidden', 'false');
+  document.body.style.overflow = 'hidden';
+  closeResumeBtn.focus();
+}
+function closeResume(){
+  resumeModal.classList.remove('open');
+  resumeModal.setAttribute('aria-hidden', 'true');
+  document.body.style.overflow = '';
+  resumeFrame.src = '';
+}
+
+const closeResumeBtn = document.getElementById('closeResumeModal');
+document.getElementById('openResumeNav').addEventListener('click', openResume);
+document.getElementById('openResumeHero').addEventListener('click', openResume);
+document.getElementById('openResumeContact').addEventListener('click', openResume);
+closeResumeBtn.addEventListener('click', closeResume);
+resumeModal.addEventListener('click', (e) => { if (e.target === resumeModal) closeResume(); });
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && resumeModal.classList.contains('open')) closeResume();
+});
+
+// ============================================================
+// Mobile nav toggle
+// ============================================================
+const navToggle = document.getElementById('navToggle');
+const navLinks = document.getElementById('navLinks');
+navToggle.addEventListener('click', () => {
+  const isOpen = navLinks.classList.toggle('open');
+  navToggle.setAttribute('aria-expanded', String(isOpen));
+});
+navLinks.querySelectorAll('a').forEach(link => {
+  link.addEventListener('click', () => {
+    navLinks.classList.remove('open');
+    navToggle.setAttribute('aria-expanded', 'false');
+  });
+});
+
+// ============================================================
+// Footer year
+// ============================================================
+document.getElementById('year').textContent = new Date().getFullYear();
+
+// ============================================================
+// Interactive terminal
+// ============================================================
+const termBody = document.getElementById('termBody');
+const termInput = document.getElementById('termInput');
+
+const COMMANDS = {
+  help: () => [
+    ['out', 'available commands:'],
+    ['out', '  whoami        — quick intro'],
+    ['out', '  skills        — technical + security skills'],
+    ['out', '  experience    — internship history'],
+    ['out', '  projects      — things I\'ve built'],
+    ['out', '  certifications— credentials on file'],
+    ['out', '  contact       — how to reach me'],
+    ['out', '  resume        — open the résumé viewer'],
+    ['out', '  clear         — clear this terminal'],
+  ],
+  whoami: () => [
+    ['out', 'abdul_khaleelulla_sharief'],
+    ['out', 'role: cybersecurity analyst-in-training / web developer'],
+    ['out', 'base: Rajahmundry, Andhra Pradesh'],
+    ['out', 'focus: vulnerability assessment, digital forensics, security tooling'],
+  ],
+  skills: () => [
+    ['out', 'cyber-security   : vulnerability assessment, pentesting, network security'],
+    ['out', 'languages/db     : python, java, c, sql, php'],
+    ['out', 'web              : html5, css3, javascript, leaflet.js'],
+    ['out', 'security tools   : burp suite, kali linux, nmap, metasploit, wireshark'],
+    ['out', 'tooling          : git/github, ci/cd, linux cli'],
+  ],
+  experience: () => [
+    ['out', '[2025-07 -> 2025-11] Cyber Security Intern — Cyber Crime Dept, AP Police'],
+    ['out', '[2024-06 -> 2024-07] Cyber Security Intern — Krify Software Technologies'],
+    ['out', 'scroll to the "experience" section for full details.'],
+  ],
+  projects: () => [
+    ['out', 'CASE-0x4A2  Hash Password Value Cracker         (python)'],
+    ['out', 'CASE-0x7F1  Cybercrime CDR Investigation Tool   (javascript/leaflet)'],
+    ['out', 'CASE-0x9C3  Web Vulnerability Scanner           (python/kali)'],
+    ['out', 'scroll to the "projects" section for full details.'],
+  ],
+  certifications: () => [
+    ['out', 'Cybersecurity Fundamentals — IBM SkillsBuild'],
+    ['out', 'Introduction to Cybersecurity — Cisco Networking Academy'],
+    ['out', 'Cyber Resilience Foundations — Cohesity / IBM SkillsBuild'],
+    ['out', 'Ethical Hacker — Cisco Networking Academy'],
+  ],
+  contact: () => [
+    ['out', 'email : abdulkhaleel.rak@gmail.com'],
+    ['out', 'phone : +91 90144 98533'],
+    ['out', 'loc   : Rajahmundry, Andhra Pradesh'],
+  ],
+  resume: () => {
+    openResume();
+    return [['out', 'opening resume.pdf ...']];
+  },
+  sudo: () => [
+    ['error', 'permission denied: guest is not in the sudoers file.'],
+    ['error', 'this incident will be reported. (not really.)'],
+  ],
+  clear: () => {
+    termBody.innerHTML = '';
+    return null;
+  },
+};
+
+function printLine(text, cls){
+  const p = document.createElement('p');
+  p.className = 'term-line' + (cls ? ' ' + cls : '');
+  p.textContent = text;
+  termBody.appendChild(p);
+}
+
+function printPromptLine(cmd){
+  const p = document.createElement('p');
+  p.className = 'term-line';
+  p.innerHTML = '<span class="prompt">guest@portfolio:~$</span> ' + escapeHtml(cmd);
+  termBody.appendChild(p);
+}
+
+function escapeHtml(str){
+  const div = document.createElement('div');
+  div.textContent = str;
+  return div.innerHTML;
+}
+
+function runCommand(raw){
+  const cmd = raw.trim().toLowerCase();
+  if (cmd.length === 0) return;
+  printPromptLine(raw);
+
+  if (!(cmd in COMMANDS)){
+    printLine(`command not found: ${cmd} — type "help" for a list.`, 'term-error');
+    scrollTermToBottom();
+    return;
+  }
+
+  const result = COMMANDS[cmd]();
+  if (result){
+    result.forEach(([type, text]) => {
+      printLine(text, type === 'error' ? 'term-error' : 'term-output');
+    });
+  }
+  scrollTermToBottom();
+}
+
+function scrollTermToBottom(){
+  termBody.scrollTop = termBody.scrollHeight;
+}
+
+termInput.addEventListener('keydown', (e) => {
+  if (e.key === 'Enter' && termInput.value.trim().length > 0){
+    runCommand(termInput.value);
+    termInput.value = '';
+  }
+});
+
+document.querySelectorAll('.terminal-hint button[data-cmd]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    termInput.value = btn.dataset.cmd;
+    runCommand(btn.dataset.cmd);
+    termInput.value = '';
+    termInput.focus();
+  });
+});
+
+// Seed the terminal with the whoami output on load
+window.addEventListener('DOMContentLoaded', () => {
+  COMMANDS.whoami().forEach(([type, text]) => printLine(text, 'term-output'));
+});
+
+</script>
+</body>
+</html>
